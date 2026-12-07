@@ -46,7 +46,7 @@ python verify.py                  # independent check of every answer (needs tsh
 ```
 
 Generation is deterministic: the same seed always produces the same captures and answers.
-Host to a static site (for example GitHub Pages) by publishing the `web/` folder only.
+To host it, copy the contents of `web/` (including `pcaps/`) to any static file host. GitHub Pages can only serve the repository root or a `/docs` folder, so copy `web/` into `/docs` if you use it. Do not publish the `instructor/` folder.
 
 ## How the traffic is built
 
