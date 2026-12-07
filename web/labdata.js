@@ -110,7 +110,8 @@ window.LABDATA = [
     "explain": "One internal host opened about 29 connections to the same external address; no other host/server pair comes close.",
     "hashes": [
      "04bae30a3f1a27a7d927be4b5788fa6fa4b2e9a5ba5e913a279eced71c2bee5c"
-    ]
+    ],
+    "ctx": "Where to start: with thousands of packets, don't read them one by one. Group traffic into conversations and look for the pair that behaves differently from everything else."
    },
    {
     "id": "l1q2",
@@ -123,7 +124,8 @@ window.LABDATA = [
     "explain": "Connections to this address repeat on a steady schedule; browsing traffic does not.",
     "hashes": [
      "001e0ff2c89258b8bd79229b66d144dac9ac8f5aa458e01ad65a3dd3e3370295"
-    ]
+    ],
+    "ctx": "You now know which host is suspicious. The next question is who it keeps talking to. A server that one workstation contacts again and again, on a schedule, is a strong lead."
    },
    {
     "id": "l1q3",
@@ -136,7 +138,8 @@ window.LABDATA = [
     "explain": "The implant opens one short connection per check-in, so the connection count equals the number of beacons.",
     "hashes": [
      "7b0c50bc38c83e088d52e874d5f5433025e6f4eef766b2a24d981cb9d0473e3a"
-    ]
+    ],
+    "ctx": "Counting matters because every beacon is a new, short connection. Count connection starts (SYN packets), not packets, or the number will be inflated by the handshake and data."
    },
    {
     "id": "l1q4",
@@ -162,7 +165,8 @@ window.LABDATA = [
      "de1f5ba84970ffffaff73c8ece90fe3e5a52a80cc9581f024d77dcd1e06e6687",
      "3ab847c2050be0be6271f924f982f52e111083073ec6e7d6118b706f0bb9c315",
      "eb2ee4744330ebf9e5d4fa514481d0630f109ac0410a59d42a9adb82c82414f1"
-    ]
+    ],
+    "ctx": "Timing is the heart of beacon detection. A person browsing is irregular; software on a timer is not. Attackers add random jitter to hide the pattern, so expect a range, not one exact number."
    },
    {
     "id": "l1q5",
@@ -175,7 +179,8 @@ window.LABDATA = [
     "explain": "Quiet check-ins are tiny and nearly identical in size. The single large reply is the C2 handing out a task.",
     "hashes": [
      "395d6b92a033222736d4802940dd34fd024d755c3ff4b9e65c971de0275387ee"
-    ]
+    ],
+    "ctx": "Timing found the beacon. Size tells you what it is doing. Check-ins are tiny and nearly identical, so the one that is much bigger is the moment the C2 server handed over work."
    },
    {
     "id": "l1q6",
@@ -188,7 +193,8 @@ window.LABDATA = [
     "explain": "TLS 1.3 without ECH still exposes the SNI. It names a plausible-looking 'metrics' service.",
     "hashes": [
      "7c15e975213ed498adc6dc699c9e76750547da4aa1c5eb037f3e434e770a0404"
-    ]
+    ],
+    "ctx": "The payload is encrypted, but the ClientHello is sent before encryption starts. The server name in it is one of the few readable clues, and it often looks innocent on purpose."
    },
    {
     "id": "l1q7",
@@ -206,7 +212,8 @@ window.LABDATA = [
     "explain": "Regularity is a lead, not a verdict. A mail client polls on a timer too, but its payload sizes follow the mailbox contents; the beacon's sizes barely move.",
     "hashes": [
      "6b59b3c1e3dbbf423a3881f8ebbe531249ef4b76da4dd00d36523878b6ae08b3"
-    ]
+    ],
+    "ctx": "Before you report a host, try to rule out lookalikes. Real networks are full of legitimate programs that also run on timers."
    },
    {
     "id": "l1q8",
@@ -224,7 +231,8 @@ window.LABDATA = [
     "explain": "Encryption hides content, not metadata. Defenders hunt with timing, size, and destination.",
     "hashes": [
      "90554c9d02ed0cc10c3150a4418d512754ebc4e44d83b3191423ff456f825882"
-    ]
+    ],
+    "ctx": "Step back and summarize the method: you never decrypted anything. Think about what your findings had in common."
    }
   ],
   "walkthrough": [
@@ -274,7 +282,8 @@ window.LABDATA = [
     "explain": "One host sends many long, random-looking TXT queries to a single domain.",
     "hashes": [
      "afeafa123e13f5d2c176b663e0447b0e8ad8006f8c7cdb087bce419d42ac3562"
-    ]
+    ],
+    "ctx": "DNS is allowed everywhere, so attackers use it as a hiding place. Normal names are short and readable. Look for the host whose names are long, random, and numerous."
    },
    {
     "id": "l2q2",
@@ -287,7 +296,8 @@ window.LABDATA = [
     "explain": "Every tunnel query ends in the attacker's domain; its authoritative server receives the data.",
     "hashes": [
      "8c9bc5cab3c8731efeab77a5c20973a7c38a1751edcd0b915fbc55561224b659"
-    ]
+    ],
+    "ctx": "A DNS name works like an address read from right to left. Whoever owns the domain at the end of the name receives every query sent to it, which is how the data arrives."
    },
    {
     "id": "l2q3",
@@ -300,7 +310,8 @@ window.LABDATA = [
     "explain": "Each query carries one 46-character chunk of the file, so the count tells you roughly how much data left.",
     "hashes": [
      "6426d7b7205b79fca90fa12447286fb577cb4a8387109e1f9cf708808dc700de"
-    ]
+    ],
+    "ctx": "Each query carries one small chunk of the stolen file, so the number of queries gives you a rough idea of how much data left the network. Count queries only, not their responses."
    },
    {
     "id": "l2q4",
@@ -318,7 +329,8 @@ window.LABDATA = [
     "explain": "TXT records can carry arbitrary text, so tunneling tools favor them; the replies carry data back.",
     "hashes": [
      "258993d4416c8908c52988415fb8fed002ca2e8a3a9dda3a73d85748eea4760a"
-    ]
+    ],
+    "ctx": "The record type tells you what the attacker chose to use. Think about which type is designed to carry free text."
    },
    {
     "id": "l2q5",
@@ -331,7 +343,8 @@ window.LABDATA = [
     "explain": "Base32-decoding the joined labels gives the start of a CSV file: 'FILE:payroll_q3.csv' followed by employee records.",
     "hashes": [
      "4d151637f7271ea177cd21acbf6bcd7d1b1e6dbb51b0eef5011d0286ffe2780c"
-    ]
+    ],
+    "ctx": "This is the step that proves exfiltration. The names are not random: they are encoded data. If you can decode them, you can say exactly what was stolen instead of only suspecting it."
    },
    {
     "id": "l2q6",
@@ -349,7 +362,8 @@ window.LABDATA = [
     "explain": "Normal lookups use short, dictionary-like names repeated often; tunnels use long random labels, once each, all under one domain.",
     "hashes": [
      "3a0e5e005176fedb3291a15eced4ac824e525692a31994203771bd33e717d8b0"
-    ]
+    ],
+    "ctx": "Now generalize from this one case. A detection rule must catch the tunnel without alerting on every DNS lookup in the company."
    },
    {
     "id": "l2q7",
@@ -367,7 +381,8 @@ window.LABDATA = [
     "explain": "Content delivery networks do use random-looking hostnames, so name randomness alone causes false positives; volume, record type, and label length separate them.",
     "hashes": [
      "4c7c8206ffdafe23abcca3852a2a240d94d99116eff4f5a0edb13199401a4d70"
-    ]
+    ],
+    "ctx": "A good analyst also asks what else could explain the data. Some legitimate services use odd-looking names, so compare how many names there are, which type they use, and how long they are."
    }
   ],
   "walkthrough": [
@@ -421,7 +436,8 @@ window.LABDATA = [
     "explain": "One host sends dozens of echo requests whose payload size changes every time.",
     "hashes": [
      "21d8d85a6c16cd75c703435171734f2607501e6dd67ff96887945c58621b50c2"
-    ]
+    ],
+    "ctx": "Ping is one of the most trusted protocols on a network. Most pings look alike, so the one host sending many different sizes stands out."
    },
    {
     "id": "l3q2",
@@ -434,7 +450,8 @@ window.LABDATA = [
     "explain": "This external address answers every request with data of its own.",
     "hashes": [
      "6f00c2c530c4fffd6f4a416d9655521bb0195096a481401b4d5eaf6b5d098548"
-    ]
+    ],
+    "ctx": "Every tunnel needs two ends. After finding the infected host, find the outside address it is talking to."
    },
    {
     "id": "l3q3",
@@ -447,7 +464,8 @@ window.LABDATA = [
     "explain": "Each request carries one chunk of tunnel data.",
     "hashes": [
      "5c0753d6d126c48e58ae39ecfd53644730321746cf633f33516fd8e1891cda28"
-    ]
+    ],
+    "ctx": "Each echo request carries a chunk of data, so the request count shows how active the channel was. Count requests (type 8), not replies."
    },
    {
     "id": "l3q4",
@@ -460,7 +478,8 @@ window.LABDATA = [
     "explain": "A normal ping never varies like this; custom payload sizes are a strong anomaly.",
     "hashes": [
      "57d3d2a5ebcd42ebea4959a260058d527d28b4dba75596000d61ba2175e0b669"
-    ]
+    ],
+    "ctx": "Payload size is the clearest sign here. Normal ping tools use one fixed size, so a changing size means someone built their own packets."
    },
    {
     "id": "l3q5",
@@ -473,7 +492,8 @@ window.LABDATA = [
     "explain": "This is the attacker running a command on the infected host through the ping channel; the reply contains the output.",
     "hashes": [
      "9e07c9c1a64d9312e2b2d49ea7fcc2e8c59fe634e1450183ff355665e1d73431"
-    ]
+    ],
+    "ctx": "Finding the tunnel is half the job. Decoding the first request shows what the attacker was actually doing: sending commands through ping."
    },
    {
     "id": "l3q6",
@@ -491,7 +511,8 @@ window.LABDATA = [
     "explain": "Because the reply must echo the request's data, any reply that carries different data is a clear sign of a covert channel.",
     "hashes": [
      "5cc4d125796e78bc6181239eb3a181c4a05d30482a016199080c086bf0601a3e"
-    ]
+    ],
+    "ctx": "To spot a covert channel you need to know the normal rule it breaks. Compare what a request carries with what its reply carries."
    },
    {
     "id": "l3q7",
@@ -509,7 +530,8 @@ window.LABDATA = [
     "explain": "Large pings are used for MTU testing. Size alone is not enough; what matters is that the data never changes and the replies are identical.",
     "hashes": [
      "c40c8290cfb8649369e01435cce58677134e96b9840094107d07e9bfc8ce6d9a"
-    ]
+    ],
+    "ctx": "Large pings alone could be an MTU test. Check what is inside them before you decide."
    }
   ],
   "walkthrough": [

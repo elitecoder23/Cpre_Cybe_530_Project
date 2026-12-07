@@ -110,7 +110,7 @@
     LABS.forEach(function (l) {
       var s = stats(l);
       v.appendChild(el("p", {}, [el("a", { href: "#" + l.id, text: l.title }),
-        el("span", { text: " - " + s.ok + "/" + s.total + " correct, " + s.hints + " hints used" })]));
+        el("span", { text: " - " + s.ok + "/" + s.total + " correct, " + s.hints + (s.hints === 1 ? " hint" : " hints") + " used" })]));
     });
     v.appendChild(el("p", { class: "fb", text: "Note: answers are checked in your browser and progress is saved only in this browser. Anyone who views the page source can find the answers; this is a learning tool, not a secure exam." }));
   }
@@ -118,7 +118,8 @@
   function question(lab, q, i, summary) {
     var s = qs(q);
     var box = el("div", { class: "q" + (s.ok ? " ok" : "") });
-    box.appendChild(el("p", {}, [el("strong", { text: (i + 1) + ". " }), document.createTextNode(q.prompt)]));
+    if (q.ctx) box.appendChild(el("p", { class: "ctx" }, [el("strong", { text: "Why this step: " }), document.createTextNode(q.ctx)]));
+    box.appendChild(el("p", { class: "prompt" }, [el("strong", { text: (i + 1) + ". " }), document.createTextNode(q.prompt)]));
     var input, radios = [];
     var row = el("p");
     if (q.type === "choice") {
@@ -197,7 +198,7 @@
     var wbox = el("div");
     function update() {
       var s = stats(lab);
-      summary.textContent = "Score: " + s.ok + " / " + s.total + " correct, " + s.hints + " hints used";
+      summary.textContent = "Score: " + s.ok + " / " + s.total + " correct, " + s.hints + (s.hints === 1 ? " hint" : " hints") + " used";
       renderWalk();
     }
     var confirmGiveUp = false;

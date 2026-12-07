@@ -15,7 +15,7 @@ The labs build on them but are about spotting hidden malicious behavior, not rec
 ## Structure of each lab
 
 Tutorial: short easy capture, seven numbered steps (Do / You should see) and three checkpoint questions.
-Labs 1-3: "Before you start" notes (what normal traffic looks like, how the attack works, which Wireshark tools to use), a capture, 7-8 questions with two hints each, and a walkthrough.
+Labs 1-3: "Before you start" notes (what normal traffic looks like, how the attack works, which Wireshark tools to use), a capture, 7-8 questions, each with a "Why this step" note above it, two hints, and a walkthrough.
 
 ## Running the labs
 

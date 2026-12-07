@@ -1,8 +1,8 @@
 # Hunting What You Can't Read
 
 CTF-style labs for detecting **encrypted and covert network traffic** using only metadata
-(timing, packet size, entropy, volume, structure). Built for an undergraduate network security
-course (CprE 4300/5300). All traffic is synthetic.
+(timing, packet size, entropy, volume, structure). Built for an undergraduate/graduate network security
+course (CprE 5300). All traffic is synthetic.
 
 | Lab | Threat | TCP/IP layer | What students learn to spot |
 |---|---|---|---|
@@ -30,7 +30,7 @@ INSTRUCTOR_GUIDE.md    how to run, host, grade, and regenerate
 
 1. Open `web/index.html` in a browser (or the hosted page). No install, no server.
 2. New here? Start with the Tutorial and follow its steps. Read the "Before you start" notes at the top of each lab.
-3. Download a lab's PCAP and open it in [Wireshark](https://www.wireshark.org/). Answer the questions. Each has up to two optional hints. Progress is saved in your browser only.
+3. Download a lab's PCAP and open it in [Wireshark](https://www.wireshark.org/). Answer the questions. Each question has a short "Why this step" note above it and up to two optional hints. Progress is saved in your browser only.
 4. Read the walkthrough after finishing, then take the final quiz.
 
 You need Wireshark and a browser. Lab 2 question 5 is easier with a few lines of Python (Base32 decoding).

@@ -285,6 +285,48 @@ build_lab2 = _with_prelab(build_lab2, "lab2")
 build_lab3 = _with_prelab(build_lab3, "lab3")
 
 
+# Short "why this step" notes shown above each question (between-step context).
+CTX = {
+    "l1q1": "Where to start: with thousands of packets, don't read them one by one. Group traffic into conversations and look for the pair that behaves differently from everything else.",
+    "l1q2": "You now know which host is suspicious. The next question is who it keeps talking to. A server that one workstation contacts again and again, on a schedule, is a strong lead.",
+    "l1q3": "Counting matters because every beacon is a new, short connection. Count connection starts (SYN packets), not packets, or the number will be inflated by the handshake and data.",
+    "l1q4": "Timing is the heart of beacon detection. A person browsing is irregular; software on a timer is not. Attackers add random jitter to hide the pattern, so expect a range, not one exact number.",
+    "l1q5": "Timing found the beacon. Size tells you what it is doing. Check-ins are tiny and nearly identical, so the one that is much bigger is the moment the C2 server handed over work.",
+    "l1q6": "The payload is encrypted, but the ClientHello is sent before encryption starts. The server name in it is one of the few readable clues, and it often looks innocent on purpose.",
+    "l1q7": "Before you report a host, try to rule out lookalikes. Real networks are full of legitimate programs that also run on timers.",
+    "l1q8": "Step back and summarize the method: you never decrypted anything. Think about what your findings had in common.",
+    "l2q1": "DNS is allowed everywhere, so attackers use it as a hiding place. Normal names are short and readable. Look for the host whose names are long, random, and numerous.",
+    "l2q2": "A DNS name works like an address read from right to left. Whoever owns the domain at the end of the name receives every query sent to it, which is how the data arrives.",
+    "l2q3": "Each query carries one small chunk of the stolen file, so the number of queries gives you a rough idea of how much data left the network. Count queries only, not their responses.",
+    "l2q4": "The record type tells you what the attacker chose to use. Think about which type is designed to carry free text.",
+    "l2q5": "This is the step that proves exfiltration. The names are not random: they are encoded data. If you can decode them, you can say exactly what was stolen instead of only suspecting it.",
+    "l2q6": "Now generalize from this one case. A detection rule must catch the tunnel without alerting on every DNS lookup in the company.",
+    "l2q7": "A good analyst also asks what else could explain the data. Some legitimate services use odd-looking names, so compare how many names there are, which type they use, and how long they are.",
+    "l3q1": "Ping is one of the most trusted protocols on a network. Most pings look alike, so the one host sending many different sizes stands out.",
+    "l3q2": "Every tunnel needs two ends. After finding the infected host, find the outside address it is talking to.",
+    "l3q3": "Each echo request carries a chunk of data, so the request count shows how active the channel was. Count requests (type 8), not replies.",
+    "l3q4": "Payload size is the clearest sign here. Normal ping tools use one fixed size, so a changing size means someone built their own packets.",
+    "l3q5": "Finding the tunnel is half the job. Decoding the first request shows what the attacker was actually doing: sending commands through ping.",
+    "l3q6": "To spot a covert channel you need to know the normal rule it breaks. Compare what a request carries with what its reply carries.",
+    "l3q7": "Large pings alone could be an MTU test. Check what is inside them before you decide.",
+}
+
+
+def _with_ctx(fn):
+    def wrapper(t, seed):
+        lab = fn(t, seed)
+        for q in lab["questions"]:
+            if q["id"] in CTX:
+                q["ctx"] = CTX[q["id"]]
+        return lab
+    return wrapper
+
+
+build_lab1 = _with_ctx(build_lab1)
+build_lab2 = _with_ctx(build_lab2)
+build_lab3 = _with_ctx(build_lab3)
+
+
 def build_quiz(seed):
     rng = random.Random(seed + 14)
     qs = [
